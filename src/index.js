@@ -16,7 +16,9 @@ const txtEndTurn = `\nGame:`;
 const playerSpace = 17; // Padding after the player name
 const gameSpace = 25;   // Padding after the game name
 const turnSpace = 6;    // Padding after the turn number
-const timeSpace = 21;   // Padding after TURN SINCE title for timestamp
+// 24-Nov-2026: removed time stamp from display, see change log
+//const timeSpace = 21;   // Padding after TURN SINCE title for timestamp
+const timeSpace = 12;   // Padding for LAST PLAYED field
 
 
 // *** Globals ***
@@ -246,7 +248,7 @@ async function runBotStartup() {
         if (messagesBatch.size === 0) break;
         // Combine the newly fetched batch with our existing collection
         updateMessages = updateMessages.concat(messagesBatch);
-        // Grab the ID of the oldest message in this batch to look "before" it next loop
+        // Grab the ID of the oldest message i	n this batch to look "before" it next loop
         lastMessageId = messagesBatch.last()?.id;
         // If the API returned fewer messages than the maximum requested, the channel is empty
         if (messagesBatch.size < batchLimit) break;
@@ -430,7 +432,11 @@ async function postSummary(lastUpdatedGame) {
 	}
 
 	// Print the Title, include adjustments from normal to monospace font, and add backtick to start monospace font
-	updateMessage+=`__*Player*__` + ` `.repeat(playerSpace+11) + `__*Game*__` + ` `.repeat(gameSpace+21) + `__*Turn*__` + ` `.repeat(timeSpace-14) + "__*Last Played*__\n";
+	// The title is NOT in monospace, and the numbers are manual adjustments to get the title to line up with the
+	// columns in the monospace table. (Yes, they're essentially "magic" numbers - deal with it.)
+    // 24-Nov-2026: removed time stamp from display, see change log
+	// updateMessage+=`__*Player*__` + ` `.repeat(playerSpace+11) + `__*Game*__` + ` `.repeat(gameSpace+21) + `__*Turn*__` + ` `.repeat(timeSpace-14) + "__*Last Played*__\n";
+	updateMessage+=`__*Player*__` + ` `.repeat(playerSpace+11) + `__*Game*__` + ` `.repeat(gameSpace+21) + `__*Turn*__` + ` `.repeat(timeSpace-5) + "__*Last Played*__\n";
 
 	for (let step = 0; step < postArr.length; step++) {
 		
@@ -492,7 +498,9 @@ function getTime(timestamp) {
 
 	// If we process a game from Summary that's not in the last update pull, the timestamp will be 1
 	if (timestamp==1) {
-		return ("It's been a while...");
+		// Used to be: return ("It's been a while..."); when we included the time portion of the timestamp.
+		// This string is now too long for the table. Max length 11 chars.
+		return ("Long ago...");
 	}
 	else {
 
@@ -512,11 +520,15 @@ function getTime(timestamp) {
 		// Build the date string
 		dateString=``;
 		if (d.day<10) {dateString=`0`;}
-		dateString+=d.day + `-` + d.month + `-` + d.year + `, `;
-		if (d.hours<10) {dateString+=`0`}
+		dateString+=d.day + `-` + d.month + `-` + d.year;
+		//dateString+=d.day + `-` + d.month + `-` + d.year + `, `; // See block below
+
+		// 24-Nov-2026: removed time stamp from display, see change log
+		/* if (d.hours<10) {dateString+=`0`}
 		dateString+=d.hours;
 		if (d.minutes<10) {dateString+=`0`;}
-		dateString+=d.minutes + 'h';
+		dateString+=d.minutes + 'h'; */
+
 		// Don't really need seconds in the last updated timestamp...
 		// dateString+=d.minutes + `:`;
 		// if (d.seconds<10) {dateString+=`0`;}
