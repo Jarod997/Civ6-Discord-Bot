@@ -1,3 +1,6 @@
+28-DEC-2026
+- Changed "ready" event to "clientReady" per deprecation warning
+
 08-OCT-2026
 - The initial update now goes back 500 updates message to get more history -- incase we have some *slow* players
 

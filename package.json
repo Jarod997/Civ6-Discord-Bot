@@ -8,10 +8,21 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "This bot reads the posts created by Brett Stack's Civ6 turn notifying bot (https://github.com/brettstack/civ6-play-by-cloud-turn-notifier)\r and creates a single summary post in a different Discord channel.",
   "dependencies": {
     "discord.js": "^14.18.0",
-    "dotenv": "^16.4.5",
-    "nodemon": "^3.1.14"
+    "dotenv": "^16.4.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jarod997/Civ6-Discord-Bot.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Jarod997/Civ6-Discord-Bot/issues"
+  },
+  "homepage": "https://github.com/Jarod997/Civ6-Discord-Bot#readme",
+  "devDependencies": {
+    "nodemon": "^1.0.2"
   }
 }

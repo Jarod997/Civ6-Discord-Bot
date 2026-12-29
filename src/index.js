@@ -211,7 +211,7 @@ client.on("messageCreate", message => {
 
 client.login(process.env.TOKEN);
 
-client.on("ready", () => {
+client.on("clientReady", () => {
 	runBotStartup();
 });
 
