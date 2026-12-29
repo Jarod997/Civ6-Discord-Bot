@@ -1,6 +1,16 @@
 28-DEC-2026
 - Changed "ready" event to "clientReady" per deprecation warning
 
+03-DEC-2026
+- Was "It's been a while...", is "Long ago..." - when I removed the time portion of the timestamp it shrunk
+  the width of the table and the string became too long. Easiest thing to do was to shrink the message.
+
+24-NOV-2026
+- Removed time portion of the timestamp from the update post. The time since the last turn played isn't so
+  crucial, and if the last turn was 24 hours+ then it's not so relevant anyway. It also makes the table easier
+  to read on mobile. Affects the timestamp constant, the header of the summary table (see in-line note), and
+  the getTime function.
+
 08-OCT-2026
 - The initial update now goes back 500 updates message to get more history -- incase we have some *slow* players
 
